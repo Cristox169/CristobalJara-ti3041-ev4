@@ -1,0 +1,155 @@
+{% extends 'catalogo/base.html' %}
+{% load static %}
+
+{% block title %}API REST | CrisSteel{% endblock %}
+{% block body_class %}page-api{% endblock %}
+
+{% block content %}
+  <section class="es4-hero">
+    <div class="container es4-hero-inner">
+      <div class="es4-hero-copy">
+        <span class="eyebrow eyebrow-light"><i></i> Evaluación ES4 · API RESTful</span>
+        <h1>El catálogo, listo para <em>integrarse</em>.</h1>
+        <p>Lectura pública, escritura protegida con JWT y todo respondiendo en JSON. Otras aplicaciones (app móvil, socios comerciales) pueden consultar y administrar los productos de CrisSteel desde <code>/api/productos/</code>.</p>
+        <ul class="es4-chips">
+          <li>Django REST Framework</li>
+          <li>JSON</li>
+          <li>JWT · simplejwt</li>
+          <li>Sección A · Ferretería</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#probador">Probar la API <span aria-hidden="true">→</span></a>
+          <a class="button button-outline" href="/api/productos/" target="_blank" rel="noopener">Ver JSON en vivo <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="es4-hero-stats">
+        <div><dt>Productos activos</dt><dd>{{ total_productos }}</dd></div>
+        <div><dt>Categorías</dt><dd>{{ total_categorias }}</dd></div>
+        <div><dt>Endpoints</dt><dd>{{ endpoints|length }}</dd></div>
+        <div><dt>Access token</dt><dd>{{ minutos_access }} <small>min</small></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="container es4-section" id="endpoints" aria-labelledby="endpoints-titulo">
+    <div class="section-heading">
+      <div><span class="eyebrow"><i></i> Recurso productos</span><h2 id="endpoints-titulo">Endpoints y códigos.</h2></div>
+      <p>Rutas por recurso, método HTTP según la acción y códigos de respuesta estándar. Los campos principales de la ferretería son nombre, categoría, precio y stock.</p>
+    </div>
+    <div class="es4-table-wrap glass-card">
+      <table class="es4-table">
+        <thead><tr><th>Método</th><th>Ruta</th><th>Acceso</th><th>Códigos</th><th>Qué hace</th></tr></thead>
+        <tbody>
+          {% for metodo, ruta, acceso, codigos, descripcion in endpoints %}
+            <tr>
+              <td><span class="metodo metodo-{{ metodo|lower }}">{{ metodo }}</span></td>
+              <td><code>{{ ruta }}</code></td>
+              <td><span class="acceso {% if acceso == 'Público' %}acceso-publico{% else %}acceso-jwt{% endif %}">{{ acceso }}</span></td>
+              <td class="es4-codigos">{{ codigos }}</td>
+              <td>{{ descripcion }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="container es4-section" id="jwt" aria-labelledby="jwt-titulo">
+    <div class="section-heading">
+      <div><span class="eyebrow"><i></i> Autenticación</span><h2 id="jwt-titulo">Flujo JWT en cuatro pasos.</h2></div>
+      <p>El superusuario del proyecto obtiene un token y lo envía en la cabecera <code>Authorization</code> para escribir.</p>
+    </div>
+    <ol class="es4-steps">
+      <li class="glass-card"><span class="es4-step-n">1</span><h3>Pedir el token</h3><p><code>POST /api/token/</code> con usuario y contraseña. Responde <strong>200</strong> con <code>access</code> y <code>refresh</code>.</p></li>
+      <li class="glass-card"><span class="es4-step-n">2</span><h3>Usarlo para escribir</h3><p>Enviar <code>Authorization: Bearer &lt;access&gt;</code> en POST, PUT, PATCH y DELETE.</p></li>
+      <li class="glass-card"><span class="es4-step-n">3</span><h3>Sin token, no hay escritura</h3><p>Una escritura sin token o con token inválido responde <strong>401</strong>. Con un usuario que no es staff, <strong>403</strong>.</p></li>
+      <li class="glass-card"><span class="es4-step-n">4</span><h3>Refrescar</h3><p><code>POST /api/token/refresh/</code> con el <code>refresh</code> entrega un <code>access</code> nuevo sin volver a enviar la clave.</p></li>
+    </ol>
+  </section>
+
+  <section class="container es4-section" id="probador" aria-labelledby="probador-titulo">
+    <div class="section-heading">
+      <div><span class="eyebrow"><i></i> Probador en vivo</span><h2 id="probador-titulo">Prueba el flujo token + CRUD.</h2></div>
+      <p>Cada botón llama a la API real de este servidor y compara el código obtenido con el esperado. El token queda solo en memoria de esta pestaña.</p>
+    </div>
+
+    <div class="es4-probador">
+      <div class="es4-panel glass-card">
+        <h3>1 · Autenticación</h3>
+        <div class="es4-login">
+          <label>Usuario<input id="api-usuario" type="text" value="admin" autocomplete="username"></label>
+          <label>Contraseña<input id="api-clave" type="password" value="jarax" autocomplete="current-password"></label>
+        </div>
+        <div class="es4-botones">
+          <button class="button button-primary" type="button" data-accion="token">Obtener token</button>
+          <button class="button button-dark" type="button" data-accion="refrescar">Refrescar</button>
+          <button class="button button-dark" type="button" data-accion="salir">Cerrar sesión</button>
+        </div>
+        <p class="es4-token-estado" id="api-token-estado" data-activo="no">Sin token: la escritura responderá 401.</p>
+
+        <h3>2 · Lectura (pública)</h3>
+        <div class="es4-botones">
+          <button class="button button-dark" type="button" data-accion="listar">Listado</button>
+          <button class="button button-dark" type="button" data-accion="detalle">Detalle existente</button>
+          <button class="button button-dark" type="button" data-accion="detalle404">Detalle inexistente</button>
+        </div>
+
+        <h3>3 · Escritura (JWT)</h3>
+        <div class="es4-botones">
+          <button class="button button-dark" type="button" data-accion="crear">Crear producto</button>
+          <button class="button button-dark" type="button" data-accion="invalido">Crear con datos inválidos</button>
+          <button class="button button-dark" type="button" data-accion="put">Actualizar (PUT)</button>
+          <button class="button button-dark" type="button" data-accion="patch">Cambiar precio (PATCH)</button>
+          <button class="button button-dark" type="button" data-accion="eliminar">Eliminar</button>
+          <button class="button button-outline es4-sin-token" type="button" data-accion="sintoken">POST sin token</button>
+        </div>
+        <p class="es4-ayuda">Orden sugerido: obtener token → crear → actualizar → eliminar. «POST sin token» debe dar 401 aunque hayas iniciado sesión.</p>
+      </div>
+
+      <div class="es4-panel es4-consola glass-card" aria-live="polite">
+        <div class="es4-consola-cabecera"><h3>Respuestas</h3><button type="button" class="es4-limpiar" data-accion="limpiar">Limpiar</button></div>
+        <div id="api-salida" class="es4-salida"><p class="es4-vacio">Aquí aparecerá cada request con su código esperado y el obtenido.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container es4-section" id="seguridad" aria-labelledby="seguridad-titulo">
+    <div class="section-heading">
+      <div><span class="eyebrow"><i></i> Recomendaciones de seguridad</span><h2 id="seguridad-titulo">Seguridad aplicada.</h2></div>
+      <p>Medidas configuradas en <code>settings.py</code> y <code>api_views.py</code>. Contrástalas con la documentación oficial de simplejwt y registra tu validación en <code>uso_ia.md</code>.</p>
+    </div>
+    <ul class="es4-seguridad">
+      <li class="glass-card"><strong>Expiración corta</strong><span>El access token vence a los {{ minutos_access }} minutos; el refresh dura {{ dias_refresh }} día(s).</span></li>
+      <li class="glass-card"><strong>Permisos por método</strong><span>GET público; POST, PUT, PATCH y DELETE solo para staff.</span></li>
+      <li class="glass-card"><strong>Errores claros</strong><span>401 sin credenciales válidas, 403 sin permiso, 404 inexistente, 400 con el detalle por campo.</span></li>
+      <li class="glass-card"><strong>Límite de intentos</strong><span>/api/token/ admite {{ limite_token }} para frenar fuerza bruta.</span></li>
+      <li class="glass-card"><strong>Solo JSON</strong><span>La API no expone la vista navegable en HTML ni acepta formularios.</span></li>
+      <li class="glass-card"><strong>Borrado lógico</strong><span>DELETE marca el producto como inactivo y conserva ventas e inventario.</span></li>
+    </ul>
+  </section>
+
+  <section class="container es4-section" id="escala" aria-labelledby="escala-titulo">
+    <div class="section-heading">
+      <div><span class="eyebrow"><i></i> Escala de apreciación</span><h2 id="escala-titulo">Dónde se ve cada indicador.</h2></div>
+      <p>{{ logrados }} de {{ indicadores|length }} indicadores ya están en el proyecto; el resto depende de tu trabajo personal.</p>
+    </div>
+    <div class="es4-table-wrap glass-card">
+      <table class="es4-table es4-escala">
+        <thead><tr><th>N</th><th>Indicador</th><th>Criterio</th><th>Evidencia en el proyecto</th><th>Estado</th></tr></thead>
+        <tbody>
+          {% for i in indicadores %}
+            <tr>
+              <td>{{ i.n }}</td>
+              <td>{{ i.texto }}</td>
+              <td>{{ i.criterio }}</td>
+              <td>{{ i.evidencia }}</td>
+              <td><span class="estado estado-{{ i.estado }}">{{ i.etiqueta }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'catalogo/api_rest.js' %}"></script>{% endblock %}

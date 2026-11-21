@@ -1,0 +1,11 @@
+{
+  "sku": "API-001",
+  "nombre": "Martillo de prueba API (actualizado)",
+  "descripcion": "Actualizado con PUT",
+  "categoria": 2,
+  "marca": 1,
+  "unidad": 1,
+  "punto_reorden": 5,
+  "precio": "8990.00",
+  "stock": "30"
+}

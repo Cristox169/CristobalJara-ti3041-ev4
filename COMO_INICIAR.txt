@@ -1,0 +1,35 @@
+CRISSTEEL · CRISFERRETERIAS
+
+OPCION A · ENTREGA PORTATIL
+
+1. Ejecuta iniciar_portatil.bat.
+2. El iniciador prepara SQLite, carga los datos y abre http://127.0.0.1:8000/
+
+OPCION B · MARIADB
+
+1. Copia .env.example como .env y configura la clave de la base.
+2. Ejecuta iniciar_crissteel.bat.
+3. El iniciador levanta MariaDB 11.4 en el puerto 3307, aplica las migraciones y carga los datos.
+
+ADMINISTRACION
+
+Usa el boton Administracion o abre http://127.0.0.1:8000/admin/
+Usuario inicial: admin
+Contrasena inicial: jarax
+
+Catálogo, ventas, inventario, personas, producción y finanzas funcionan con el mismo esquema ORM tanto en la entrega portátil como en MariaDB.
+
+ES3
+
+- CRUD web: /productos/nuevo/ y las acciones Editar/Eliminar del catálogo.
+- Reporte agrupado: /reportes/categorias/
+- Reporte de stock crítico: /reportes/stock-critico/
+- Formulario de clientes: /consultas/
+- La ficha de producto guarda los últimos tres productos visitados en la sesión.
+
+Al ejecutar python manage.py runserver se mostrara inmediatamente y al final el enlace http://127.0.0.1:8000/. El navegador se abrira automaticamente. Tambien puedes hacer doble clic en ABRIR_CRISSTEEL.url mientras el servidor siga activo.
+
+ES4
+
+- Pagina de la API: /api-rest/ (endpoints, flujo JWT, probador en vivo y escala de apreciacion).
+- JSON publico: /api/productos/   |   Token: POST /api/token/ (admin / jarax).

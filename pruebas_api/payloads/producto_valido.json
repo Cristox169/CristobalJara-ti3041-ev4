@@ -1,0 +1,11 @@
+{
+  "sku": "API-001",
+  "nombre": "Martillo de prueba API",
+  "descripcion": "Producto creado desde curl",
+  "categoria": 2,
+  "marca": 1,
+  "unidad": 1,
+  "punto_reorden": 5,
+  "precio": "7990.00",
+  "stock": "25"
+}
