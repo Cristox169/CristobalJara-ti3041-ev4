@@ -1,6 +1,6 @@
 # Colección de requests curl · API de productos (ES4)
 
-API: `http://localhost:8000/api/productos/` · Autenticación JWT: `http://localhost:8000/api/token/`
+API: `http://localhost:8001/api/productos/` · Autenticación JWT: `http://localhost:8001/api/token/`
 
 ## Antes de empezar
 
@@ -37,7 +37,7 @@ API: `http://localhost:8000/api/productos/` · Autenticación JWT: `http://local
 ## 1. Obtener token · esperado **200**
 
 ```bash
-curl -i -X POST http://localhost:8000/api/token/ \
+curl -i -X POST http://localhost:8001/api/token/ \
   -H "Content-Type: application/json" \
   -d @pruebas_api/payloads/login_valido.json
 ```
@@ -46,7 +46,7 @@ Respuesta: `{"refresh": "eyJ...", "access": "eyJ..."}`. Copia `access` (y `refre
 ## 2. Token con credenciales inválidas · esperado **401**
 
 ```bash
-curl -i -X POST http://localhost:8000/api/token/ \
+curl -i -X POST http://localhost:8001/api/token/ \
   -H "Content-Type: application/json" \
   -d @pruebas_api/payloads/login_invalido.json
 ```
@@ -54,7 +54,7 @@ curl -i -X POST http://localhost:8000/api/token/ \
 ## 3. Refrescar token · esperado **200**
 
 ```bash
-curl -i -X POST http://localhost:8000/api/token/refresh/ \
+curl -i -X POST http://localhost:8001/api/token/refresh/ \
   -H "Content-Type: application/json" \
   -d "{\"refresh\": \"<REFRESH>\"}"
 ```
@@ -63,27 +63,27 @@ Respuesta: `{"access": "eyJ..."}`.
 ## 4. Listado (público, sin token) · esperado **200**
 
 ```bash
-curl -i http://localhost:8000/api/productos/
+curl -i http://localhost:8001/api/productos/
 ```
 Devuelve un arreglo JSON con los 40 productos.
 
 ## 5. Detalle existente · esperado **200**
 
 ```bash
-curl -i http://localhost:8000/api/productos/1/
+curl -i http://localhost:8001/api/productos/1/
 ```
 
 ## 6. Detalle inexistente · esperado **404**
 
 ```bash
-curl -i http://localhost:8000/api/productos/999999/
+curl -i http://localhost:8001/api/productos/999999/
 ```
 Cuerpo: `{"detail": "..."}`.
 
 ## 7. POST sin token · esperado **401**
 
 ```bash
-curl -i -X POST http://localhost:8000/api/productos/ \
+curl -i -X POST http://localhost:8001/api/productos/ \
   -H "Content-Type: application/json" \
   -d @pruebas_api/payloads/producto_valido.json
 ```
@@ -92,7 +92,7 @@ Cuerpo: `{"detail": "Authentication credentials were not provided."}` (o su trad
 ## 8. POST válido con token · esperado **201**
 
 ```bash
-curl -i -X POST http://localhost:8000/api/productos/ \
+curl -i -X POST http://localhost:8001/api/productos/ \
   -H "Authorization: Bearer <ACCESS>" \
   -H "Content-Type: application/json" \
   -d @pruebas_api/payloads/producto_valido.json
@@ -102,7 +102,7 @@ Devuelve el producto creado con su `id`. **Importante:** el SKU debe ser único;
 ## 9. POST inválido · esperado **400**
 
 ```bash
-curl -i -X POST http://localhost:8000/api/productos/ \
+curl -i -X POST http://localhost:8001/api/productos/ \
   -H "Authorization: Bearer <ACCESS>" \
   -H "Content-Type: application/json" \
   -d @pruebas_api/payloads/producto_invalido.json
@@ -116,7 +116,7 @@ Repite la prueba 8 inmediatamente (mismo SKU).
 ## 11. PUT (reemplazo completo) · esperado **200**
 
 ```bash
-curl -i -X PUT http://localhost:8000/api/productos/<ID>/ \
+curl -i -X PUT http://localhost:8001/api/productos/<ID>/ \
   -H "Authorization: Bearer <ACCESS>" \
   -H "Content-Type: application/json" \
   -d @pruebas_api/payloads/producto_put.json
@@ -126,7 +126,7 @@ PUT exige todos los campos obligatorios (`sku`, `nombre`, `categoria`, `precio`,
 ## 12. PATCH (parcial) · esperado **200**
 
 ```bash
-curl -i -X PATCH http://localhost:8000/api/productos/<ID>/ \
+curl -i -X PATCH http://localhost:8001/api/productos/<ID>/ \
   -H "Authorization: Bearer <ACCESS>" \
   -H "Content-Type: application/json" \
   -d @pruebas_api/payloads/producto_patch.json
@@ -135,7 +135,7 @@ curl -i -X PATCH http://localhost:8000/api/productos/<ID>/ \
 ## 13. PUT sin token · esperado **401**
 
 ```bash
-curl -i -X PUT http://localhost:8000/api/productos/<ID>/ \
+curl -i -X PUT http://localhost:8001/api/productos/<ID>/ \
   -H "Content-Type: application/json" \
   -d @pruebas_api/payloads/producto_put.json
 ```
@@ -143,20 +143,20 @@ curl -i -X PUT http://localhost:8000/api/productos/<ID>/ \
 ## 14. DELETE sin token · esperado **401**
 
 ```bash
-curl -i -X DELETE http://localhost:8000/api/productos/<ID>/
+curl -i -X DELETE http://localhost:8001/api/productos/<ID>/
 ```
 
 ## 15. DELETE con token · esperado **204** (sin cuerpo)
 
 ```bash
-curl -i -X DELETE http://localhost:8000/api/productos/<ID>/ \
+curl -i -X DELETE http://localhost:8001/api/productos/<ID>/ \
   -H "Authorization: Bearer <ACCESS>"
 ```
 
 ## 16. GET del producto eliminado · esperado **404**
 
 ```bash
-curl -i http://localhost:8000/api/productos/<ID>/
+curl -i http://localhost:8001/api/productos/<ID>/
 ```
 El DELETE retira el producto del catálogo (`activo = false`, igual que el sitio web) y la API deja de mostrarlo.
 

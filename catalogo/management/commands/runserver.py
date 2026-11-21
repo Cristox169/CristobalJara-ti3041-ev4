@@ -12,7 +12,7 @@ class Command(StaticRunserverCommand):
     """Muestra la URL principal y abre el sitio cuando el servidor está listo."""
 
     default_addr = "127.0.0.1"
-    default_port = "8000"
+    default_port = "8001"
 
     def add_arguments(self, parser):
         super().add_arguments(parser)

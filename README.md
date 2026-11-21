@@ -6,8 +6,8 @@ Sistema Django integral para una ferretería, construido sobre el proyecto ES2 o
 
 En Windows, ejecuta `iniciar_portatil.bat`. El iniciador crea el entorno virtual, instala las dependencias, prepara la base local, carga los datos y abre automáticamente:
 
-- Sitio: <http://127.0.0.1:8000/>
-- Administración: <http://127.0.0.1:8000/admin/>
+- Sitio: <http://127.0.0.1:8001/>
+- Administración: <http://127.0.0.1:8001/admin/>
 
 También se puede iniciar manualmente:
 
@@ -19,7 +19,21 @@ python -m venv .venv
 .\.venv\Scripts\python.exe manage.py runserver
 ```
 
-Al ejecutar `python manage.py runserver`, el propio `manage.py` muestra inmediatamente el enlace <http://127.0.0.1:8000/> y Django vuelve a mostrarlo cuando el puerto queda activo. En Windows, la página también se abre automáticamente. El archivo `ABRIR_CRISSTEEL.url` permite volver a abrirla con doble clic mientras el servidor siga ejecutándose. Usa `python manage.py runserver --no-browser` si no deseas abrir el navegador.
+Al ejecutar `python manage.py runserver`, el propio `manage.py` muestra inmediatamente el enlace <http://127.0.0.1:8001/> y Django vuelve a mostrarlo cuando el puerto queda activo. En Windows, la página también se abre automáticamente. El archivo `ABRIR_CRISSTEEL.url` permite volver a abrirla con doble clic mientras el servidor siga ejecutándose. Usa `python manage.py runserver --no-browser` si no deseas abrir el navegador.
+
+## Acceso a la página: puerto 8001 (ES4)
+
+La entrega anterior abría el sitio en `http://127.0.0.1:8000/`. En esta versión el acceso predeterminado cambió a **`http://127.0.0.1:8001/`** (administración en `http://127.0.0.1:8001/admin/`). El cambio no altera la página ni sus funciones: es el mismo catálogo, `/api-rest/` y módulos, servidos desde el nuevo puerto.
+
+Archivos actualizados para el nuevo acceso:
+
+- `manage.py` y `catalogo/management/commands/runserver.py`: puerto predeterminado 8001 y anuncio del enlace correcto.
+- `iniciar_portatil.bat` e `iniciar_crissteel.bat`: abren el sitio en 8001.
+- `ABRIR_CRISSTEEL.url`: atajo directo a 8001.
+- `COMO_INICIAR.txt`, `diagnostico.py` y `.vscode/launch.json`: instrucciones y diagnóstico sobre 8001.
+- `pruebas_api/coleccion_curl.md` y `pruebas_api/ejecutar_pruebas.py`: base de pruebas `http://127.0.0.1:8001`.
+
+Si el puerto 8001 está ocupado, `manage.py` busca automáticamente el siguiente libre (8002, 8003…) y muestra en la terminal el enlace que realmente quedó activo. Para fijar otro puerto manualmente: `python manage.py runserver 127.0.0.1:9000`.
 
 ## Base de datos MariaDB
 
@@ -112,7 +126,7 @@ Instalación (una sola vez): `python -m pip install -r requirements.txt` y `pyth
 
 ## Si no aparece el enlace al ejecutar `python manage.py runserver`
 
-`manage.py` ahora muestra siempre el enlace de la página al iniciar, instala los paquetes que falten (Django, DRF, simplejwt, python-dotenv) y, si el puerto 8000 está ocupado, usa el siguiente puerto libre y muestra el enlace correcto. Si aun así no abre, ejecuta `python diagnostico.py` y revisa el error que aparece bajo el enlace en la terminal.
+`manage.py` ahora muestra siempre el enlace de la página al iniciar, instala los paquetes que falten (Django, DRF, simplejwt, python-dotenv) y, si el puerto 8001 está ocupado, usa el siguiente puerto libre y muestra el enlace correcto. Si aun así no abre, ejecuta `python diagnostico.py` y revisa el error que aparece bajo el enlace en la terminal.
 
 ## Rediseño visual y página `/api-rest/` (ES4)
 

@@ -4,7 +4,7 @@
 Además de lo habitual, antes de arrancar:
   * comprueba la versión de Python;
   * instala los paquetes que falten (Django, DRF, simplejwt, python-dotenv);
-  * en ``runserver`` muestra SIEMPRE el enlace de la página y, si el puerto 8000
+  * en ``runserver`` muestra SIEMPRE el enlace de la página y, si el puerto 8001
     está ocupado por otro programa, usa el siguiente puerto libre.
 """
 import importlib.util
@@ -75,7 +75,7 @@ def _preparar_runserver(argv):
     """Devuelve la URL de la página si el comando es runserver (y ajusta el puerto si hace falta)."""
     if len(argv) < 2 or argv[1] != "runserver":
         return None
-    host, puerto, indice = "127.0.0.1", 8000, None
+    host, puerto, indice = "127.0.0.1", 8001, None
     for i, arg in enumerate(argv[2:], start=2):
         if arg.startswith("-"):
             continue

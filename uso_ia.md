@@ -112,6 +112,13 @@ Al describir esta integración, distingo el backend del framework, el driver cli
 
 **Uso y ajustes:** [COMPLETAR: qué conservaste, qué cambiaste (colores, textos, estados de la tabla de indicadores) y si el probador respondió con los códigos esperados al ejecutarlo en tu equipo.]
 
+### Consulta 5 - Cambio del acceso al puerto 8001
+**Prompt:** "Actualiza la información del repositorio sobre el acceso a la página: en vez de http://127.0.0.1:8000/ debe mostrarse http://127.0.0.1:8001/ y explica qué se modificó respecto del enlace anterior."
+
+**Resumen de la respuesta:** se cambió el puerto predeterminado de 8000 a 8001 en `manage.py`, `catalogo/management/commands/runserver.py`, los iniciadores `.bat`, `ABRIR_CRISSTEEL.url`, `COMO_INICIAR.txt`, `.vscode/launch.json`, `diagnostico.py` y las pruebas de la API. La página no cambió: es el mismo catálogo, `/api-rest/` y módulos, solo servidos en el nuevo puerto. El README explica el cambio y la búsqueda automática del siguiente puerto si 8001 está ocupado.
+
+**Uso y ajustes:** [COMPLETAR: verifica en tu equipo que http://127.0.0.1:8001/ abre la portada y que http://127.0.0.1:8001/admin/ abre la administración.]
+
 ## Parte 2 - Explicación personal
 
 [ESCRÍBELA TÚ, 10 a 20 líneas con tus propias palabras: qué le pediste a la IA y por qué, qué te sirvió tal cual, qué corregiste y qué aprendiste. La pauta no acepta textos redactados por IA en esta parte.]

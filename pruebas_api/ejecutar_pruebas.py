@@ -8,7 +8,7 @@ raíz del proyecto con el código esperado vs. el obtenido de cada prueba.
 Uso (con el servidor corriendo: ``python manage.py runserver``)::
 
     python pruebas_api/ejecutar_pruebas.py
-    python pruebas_api/ejecutar_pruebas.py --base http://127.0.0.1:8000 --usuario admin --clave jarax
+    python pruebas_api/ejecutar_pruebas.py --base http://127.0.0.1:8001 --usuario admin --clave jarax
 
 El script no inventa resultados: si una prueba falla se muestra como FALLA y el código
 de salida es distinto de 0.
@@ -128,7 +128,7 @@ def ejecutar(base, usuario, clave):
             )
         except urllib.error.URLError as error:
             print(f"\nNo se pudo conectar con {base}: {error.reason}")
-            print("¿Está corriendo 'python manage.py runserver'? Prueba también con --base http://127.0.0.1:8000")
+            print("¿Está corriendo 'python manage.py runserver'? Prueba también con --base http://127.0.0.1:8001")
             sys.exit(2)
         if posproceso:
             posproceso(codigo, cuerpo_json)
@@ -173,7 +173,7 @@ def escribir_markdown(resultados, base, destino):
 
 def main():
     analizador = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    analizador.add_argument("--base", default=os.getenv("API_BASE", "http://localhost:8000"))
+    analizador.add_argument("--base", default=os.getenv("API_BASE", "http://localhost:8001"))
     analizador.add_argument("--usuario", default=os.getenv("API_USER", "admin"))
     analizador.add_argument("--clave", default=os.getenv("API_PASS", "jarax"))
     analizador.add_argument("--salida", default=str(RAIZ / "pruebas_api.md"))

@@ -1,4 +1,4 @@
-"""Diagnóstico rápido: ¿por qué no abre http://127.0.0.1:8000/ ?
+"""Diagnóstico rápido: ¿por qué no abre http://127.0.0.1:8001/ ?
 
 Uso:  python diagnostico.py
 """
@@ -20,10 +20,10 @@ for modulo, paquete in [("django", "Django"), ("rest_framework", "djangorestfram
         print(f"[FALTA] {paquete}  ->  \"{sys.executable}\" -m pip install -r requirements.txt")
 
 try:
-    with socket.create_connection(("127.0.0.1", 8000), timeout=1):
-        print("[AVISO] El puerto 8000 YA está ocupado (¿otro runserver abierto?). Ciérralo o usa: python manage.py runserver 8001")
+    with socket.create_connection(("127.0.0.1", 8001), timeout=1):
+        print("[AVISO] El puerto 8001 YA está ocupado (¿otro runserver abierto?). Ciérralo o usa: python manage.py runserver 8002")
 except OSError:
-    print("[OK]    El puerto 8000 está libre")
+    print("[OK]    El puerto 8001 está libre")
 
 if problemas == 0:
     print("\nEntorno correcto. Ejecuta: python manage.py migrate  y luego  python manage.py runserver")
